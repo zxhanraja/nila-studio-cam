@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport"
+    content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>NILA STUDIO | PRO ARCHIVE</title>
+
+  <script type="importmap">
+  {
+    "imports": {
+      "react-dom/": "https://esm.sh/react-dom@19.0.0/",
+      "react/": "https://esm.sh/react@19.0.0/",
+      "react": "https://esm.sh/react@19.0.0"
+    }
+  }
+  </script>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@200;300;400;500;600;700;800&family=JetBrains+Mono:wght@300;400;700&display=swap');
+
+    :root {
+      --bg-main: #ffffff;
+      --text-main: #000000;
+      --accent: #f43f5e;
+    }
+
+    .dark {
+      --bg-main: #0a0a0a;
+      --text-main: #f5f5f5;
+    }
+
+    html,
+    body {
+      height: 100dvh;
+      width: 100%;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      background: var(--bg-main);
+      color: var(--text-main);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      transition: background 0.5s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .app-container {
+      height: 100dvh;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      padding-top: env(safe-area-inset-top);
+      padding-bottom: env(safe-area-inset-bottom);
+      z-index: 10;
+    }
+
+    .studio-bg-marquee {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) rotate(-8deg);
+      width: 200vw;
+      white-space: nowrap;
+      font-size: 18vw;
+      font-weight: 900;
+      font-style: italic;
+      color: var(--text-main);
+      opacity: 0.08;
+      pointer-events: none;
+      z-index: 1;
+      text-transform: uppercase;
+      letter-spacing: -0.05em;
+    }
+
+    .marquee-inner {
+      display: inline-block;
+      animation: marquee 40s linear infinite;
+    }
+
+    @keyframes marquee {
+      0% {
+        transform: translateX(0);
+      }
+
+      100% {
+        transform: translateX(-50%);
+      }
+    }
+
+    .btn-pill {
+      background: var(--text-main);
+      color: var(--bg-main);
+      padding: 1.1rem 2rem;
+      border-radius: 9999px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      transition: all 0.3s ease;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 52px;
+      width: 100%;
+    }
+
+    .btn-pill:active {
+      transform: scale(0.96);
+    }
+
+    .camera-flash {
+      position: fixed;
+      inset: 0;
+      background: white;
+      z-index: 10000;
+      pointer-events: none;
+      opacity: 0;
+    }
+
+    .camera-flash.active {
+      animation: flashEffect 0.15s ease-out forwards;
+    }
+
+    @keyframes flashEffect {
+      0% {
+        opacity: 0;
+      }
+
+      50% {
+        opacity: 1;
+      }
+
+      100% {
+        opacity: 0;
+      }
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+
+<body>
+  <div id="root"></div>
+  <div id="flash-unit" class="camera-flash"></div>
+  <script type="module" src="/index.tsx"></script>
+</body>
+
+</html>

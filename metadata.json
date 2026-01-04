@@ -1,0 +1,7 @@
+{
+  "name": "nila-studio-cam",
+  "description": "A retro 1990s film camera experience with custom filters, white borders, and an automatic collage generator.",
+  "requestFramePermissions": [
+    "camera"
+  ]
+}
